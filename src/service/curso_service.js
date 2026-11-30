@@ -8,7 +8,14 @@ async function createcursoservice(novocurso) {
    return cursorepository;
 }
 
-export default {
-    createcursoservice
+async function readAllcursoservice() {
+    const curso = await cursorepository.readAllcursorepository();
+    return curso;
+}
 
+export default {
+    createcursoservice,
+    readAllcursoservice
 }    
+
+   

@@ -13,6 +13,18 @@ const cursosalvo =  await cursoservice.createcursoservice(novocurso);
     }
 }
 
+async function readAllcursocontroller(request, response) {
+    try {
+        const cursos = await cursoservice.readAllcursoservice({curso});
+        response.status(200).send(cursos);
+    } catch (error) {
+        response.status(404).send({ error: error.message });
+    }
+}
+
+
+
 export default {
-    createcursocontroller
+    createcursocontroller,
+    readAllcursocontroller
 }

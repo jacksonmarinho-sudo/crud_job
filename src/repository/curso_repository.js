@@ -24,6 +24,21 @@ function createcursorepository(novocurso) {
         });
     });
 }
-export default {
-    createcursorepository
+
+function readAllcursorepository() {
+    return new Promise((resolve, reject) => {
+        db.all(`SELECT * FROM cursos`, [], (err, rows) => {
+            if (err) {
+                reject(err);
+            } else {
+                resolve(rows);
+            }
+
+        }
+    );
+    });
 }
+export default {
+    createcursorepository,
+    readAllcursorepository
+};
