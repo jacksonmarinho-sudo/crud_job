@@ -19,7 +19,7 @@ function createcursorepository(novocurso) {
             if (err) {
                 reject(err);
             } else {
-                resolve({ id: this.lastID, ...novocurso });
+            resolve({ id: this.lastID,...novocurso });
             }
         });
     });

@@ -15,8 +15,8 @@ const cursosalvo =  await cursoservice.createcursoservice(novocurso);
 
 async function readAllcursocontroller(request, response) {
     try {
-        const cursos = await cursoservice.readAllcursoservice({curso});
-        response.status(200).send(cursos);
+        const curso = await cursoservice.readAllcursoservice({curso});
+        response.status(200).send(curso);
     } catch (error) {
         response.status(404).send({ error: error.message });
     }
