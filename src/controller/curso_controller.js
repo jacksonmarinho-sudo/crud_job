@@ -1,4 +1,6 @@
+
 import cursoservice from "../service/curso_service.js";
+
 
 async function createcursocontroller(request, response){
     const novocurso = request.body;
@@ -15,16 +17,13 @@ const cursosalvo =  await cursoservice.createcursoservice(novocurso);
 
 async function readAllcursocontroller(request, response) {
     try {
-        const curso = await cursoservice.readAllcursoservice({curso});
+        const curso = await cursoservice.readAllcursosService();
         response.status(200).send(curso);
     } catch (error) {
         response.status(404).send({ error: error.message });
     }
 }
-
-
-
 export default {
     createcursocontroller,
     readAllcursocontroller
-}
+};

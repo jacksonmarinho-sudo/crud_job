@@ -34,9 +34,9 @@ function readAllcursorepository() {
                 resolve(rows);
             }
 
-        }
-    );
+        
     });
+    });    
 }
 export default {
     createcursorepository,

@@ -5,7 +5,7 @@ async function createcursoservice(novocurso) {
    if (!cursosalvo) {
        throw new Error("Erro ao criar curso!");
    }
-   return cursorepository;
+   return cursosalvo;
 }
 
 async function readAllcursoservice() {
