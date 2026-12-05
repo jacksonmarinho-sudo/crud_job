@@ -19,7 +19,7 @@ function createcursorepository(novocurso) {
             if (err) {
                 reject(err);
             } else {
-            resolve({ id: this.lastID,...novocurso });
+            resolve( novocurso);
             }
         });
     });
@@ -38,7 +38,44 @@ function readAllcursorepository() {
     });
     });    
 }
-export default {
+
+function deletecursorepository(id) {
+         new Promise((resolve, reject) => {  
+db.run(
+        `DELETE FROM cursos WHERE id = ?`,[id], 
+        (error) => {
+            if (error) {
+                reject(error);
+            } else {
+                resolve({ message: "Curso deletado com sucesso !" });
+            }
+        }
+         );
+})}
+
+function updatecursorepository(id, cursoAtualizado) {
+    return new Promise((resolve, reject) => {
+        const { nome, area, nivel, modalidade } = cursoAtualizado;
+
+        db.run(
+            `UPDATE cursos SET nome = ?, area = ?, nivel = ?, modalidade = ? WHERE id = ?`,
+            [nome, area, nivel, modalidade, id],
+            (error) => {
+                if (error) {
+                    reject(error);
+                } else {
+                    resolve(cursoAtualizado);
+                }
+            }
+        );
+    });
+}
+
+export default {    
     createcursorepository,
-    readAllcursorepository
-};
+    readAllcursorepository,
+    deletecursorepository,
+    updatecursorepository
+}
+
+

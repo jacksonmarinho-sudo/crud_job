@@ -6,6 +6,8 @@ cursoRoutes.post("/curso", cursocontroller.createcursocontroller);
 
 cursoRoutes.get("/curso", cursocontroller.readAllcursocontroller);
 
+cursoRoutes.delete("/curso", cursocontroller.deletecursocontroller);
 
+cursoRoutes.put("/curso/:id", cursocontroller.updatecursocontroller);
 
 export default cursoRoutes;
